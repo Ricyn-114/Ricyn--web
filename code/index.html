@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ricyn 的小站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 背景层 -->
+  <div class="bg-layer">
+    <video class="bg-video" id="bgVideo" autoplay loop muted playsinline></video>
+    <button class="wp-nav wp-prev" id="wpPrev" title="上一张壁纸">‹</button>
+    <button class="wp-nav wp-next" id="wpNext" title="下一张壁纸">›</button>
+  </div>
+
+  <!-- 设置按钮（左上角齿轮） -->
+  <div class="settings-btn" id="settingsBtn">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1115.6 12 3.611 3.611 0 0112 15.6z"/></svg>
+  </div>
+
+  <!-- 设置面板 -->
+  <div class="settings-overlay" id="settingsOverlay">
+    <div class="backdrop" id="settingsBackdrop"></div>
+    <div class="settings-panel">
+      <div class="settings-header">
+        <h2>⚙ 设置</h2>
+        <button class="settings-close" id="settingsClose" aria-label="关闭设置">✕</button>
+      </div>
+      <div class="settings-body">
+        <!-- 壁纸分类 -->
+        <div class="category" id="catWallpaper">
+          <div class="category-header" onclick="toggleCategory('catWallpaper')">
+            <span class="left">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+              壁纸
+            </span>
+            <span class="chevron">›</span>
+          </div>
+          <div class="category-children">
+            <div class="child-item"><span>壁纸轮换</span><span class="arrow">›</span></div>
+            <div class="child-item"><span>原始壁纸</span><span class="arrow">›</span></div>
+            <div class="child-item"><span>自定义壁纸</span><span class="tag">待开发</span></div>
+          </div>
+        </div>
+        <!-- 字体分类 -->
+        <div class="category" id="catFont">
+          <div class="category-header" onclick="toggleCategory('catFont')">
+            <span class="left">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.93 13.5h4.14L12 7.98zM20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-4.05 16.5l-1.14-3H9.17l-1.12 3H5.96l5.11-13h2l5.11 13h-2.23z"/></svg>
+              字体
+            </span>
+            <span class="chevron">›</span>
+          </div>
+          <div class="category-children">
+            <div class="child-item"><span>字体修改</span><span class="arrow">›</span></div>
+            <div class="child-item"><span>颜色修改</span><span class="arrow">›</span></div>
+          </div>
+        </div>
+        <!-- 关于此网站 -->
+        <div class="single-item">
+          <span class="left">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            关于此网站
+          </span>
+          <span class="arrow">›</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主容器 -->
+  <div class="page-container">
+
+    <!-- 顶部标题 -->
+    <div class="site-header">
+      <div class="site-avatar">
+        <img src="ui-image/index.jpg" alt="avatar">
+      </div>
+      <h1 class="site-title">Ricyn 的小站</h1>
+    </div>
+
+    <div class="main-content">
+
+      <!-- 左侧 -->
+      <div class="left-section">
+        <!-- Logo 时钟图标 -->
+        <div class="logo-icon">
+          <div class="hand-hour"></div>
+          <div class="hand-minute"></div>
+          <div class="center-dot"></div>
+        </div>
+        <!-- 今日任务 -->
+        <div class="glass-card">
+          <div class="task-title">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+            今日任务
+          </div>
+          <div class="task-input-group">
+            <input type="date" id="taskDate" class="task-date-input">
+            <input type="text" id="taskInput" class="task-text-input" placeholder="输入任务内容..." autocomplete="off" style="margin-top:6px;">
+          </div>
+          <ul class="task-list" id="taskList"></ul>
+          <div class="task-footer">
+            <span class="task-stats" id="taskStats"></span>
+            <a href="history.html" class="task-history-link">📋 历史记录</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧 -->
+      <div class="right-section">
+        <!-- 上排 -->
+        <div class="top-row">
+          <div class="glass-card quote-card">
+            <div class="quote-label">每日金句</div>
+            <div class="quote-text" id="quoteText">加载中...</div>
+            <div class="quote-author" id="quoteAuthor"></div>
+          </div>
+          <div class="glass-card clock-card">
+            <div class="time-display" id="clockDisplay">00:00:00</div>
+            <div class="date-display" id="dateDisplay"></div>
+            <div class="weather-display" id="weatherDisplay">加载天气中...</div>
+          </div>
+        </div>
+        <!-- 实用工具 -->
+        <div>
+          <div class="tools-section-title">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1115.6 12 3.611 3.611 0 0112 15.6z"/></svg>
+            实用工具
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card" onclick="handleTool('music')">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+              <span class="label">音乐播放</span>
+            </div>
+            <div class="tool-card" onclick="handleTool('food')">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5a4.008 4.008 0 000 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg>
+              <span class="label">嘉然今天吃什么</span>
+            </div>
+            <div class="tool-card" onclick="handleTool('sites')">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 6h-2v2h-2V6h-2V4h2V2h2v2h2v2zm-10 3c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 4c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              <span class="label">网站推荐</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 底部音乐播放器 ===== -->
+  <div class="music-player" id="musicPlayer">
+    <!-- 波形图（横跨播放器上方） -->
+    <div class="mp-waveform-wrap">
+      <canvas id="mpCanvas" width="800" height="60"></canvas>
+    </div>
+    <!-- 控制栏 -->
+    <div class="mp-bar">
+      <div class="music-controls">
+        <button class="mp-btn" id="mpPrev" title="上一首">⏮</button>
+        <button class="mp-btn mp-play-btn" id="mpPlay" title="播放/暂停">▶</button>
+        <button class="mp-btn" id="mpNext" title="下一首">⏭</button>
+      </div>
+      <div class="mp-info">
+        <span class="mp-title" id="mpTitle">未播放</span>
+        <span class="mp-artist" id="mpArtist">点击播放开始</span>
+      </div>
+      <div class="mp-progress">
+        <input type="range" class="mp-slider" id="mpSlider" value="0" min="0" max="100" step="0.1">
+        <span class="mp-time" id="mpTime">00:00 / 00:00</span>
+      </div>
+      <div class="mp-volume">
+        <span class="mp-vol-icon">🔉</span>
+        <input type="range" class="mp-vol-slider" id="mpVolume" value="50" min="0" max="100" step="1">
+      </div>
+      <button class="mp-btn mp-repeat-btn" id="mpRepeatBtn" title="循环模式">🔁</button>
+      <button class="mp-btn mp-list-btn" id="mpListBtn" title="播放列表">☰</button>
+    </div>
+    <!-- 播放列表 -->
+    <div class="mp-playlist" id="mpPlaylist">
+      <div class="mp-playlist-header">播放列表</div>
+      <div class="mp-playlist-body" id="mpPlaylistBody"></div>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="auto" autoplay></audio>
+
+  <script src="js/quotes.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/wallpaper.js"></script>
+  <script src="js/music.js"></script>
+</body>
+</html>

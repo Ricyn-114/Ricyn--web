@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>任务历史 - Ricyn 的小站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-layer">
+    <video class="bg-video" id="bgVideo" autoplay loop muted playsinline></video>
+    <button class="wp-nav wp-prev" id="wpPrev" title="上一张壁纸">‹</button>
+    <button class="wp-nav wp-next" id="wpNext" title="下一张壁纸">›</button>
+  </div>
+
+  <div class="page-container history-page">
+
+    <!-- 头部 -->
+    <div class="history-header">
+      <h1>📋 任务历史</h1>
+      <a href="index.html" class="history-back">← 返回主页</a>
+    </div>
+
+    <!-- 两栏布局 -->
+    <div class="history-grid">
+
+      <!-- 左栏：已完成 -->
+      <div class="history-col">
+        <div class="history-col-title">
+          ✅ 已完成
+          <span class="count" id="doneCount">0</span>
+        </div>
+        <div id="doneList"></div>
+      </div>
+
+      <!-- 右栏：未完成 -->
+      <div class="history-col">
+        <div class="history-col-title">
+          ⏳ 未完成
+          <span class="count" id="pendingCount">0</span>
+        </div>
+        <div id="pendingList"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="js/wallpaper.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>
